@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>조선 후기 한국사 · 4 메모리게임</title>
+<style>
+  :root{--bg:#fffdf5;--ink:#1f2430;--sub:#6b7280;--line:#e5dfc8;--accent:#2f5bd8;--term:#2f5bd8;--desc:#c2410c;--ok:#1e7a3c}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;overscroll-behavior:none}
+  .app{max-width:520px;margin:0 auto;padding:10px 12px 28px}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  h1{font-size:20px;margin:0}
+  .pg{font-size:14px;font-weight:800;color:var(--sub)}
+  .links{font-size:14px;margin:4px 0 8px;font-weight:800}
+  .links a{color:var(--accent);text-decoration:none}
+  .themes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
+  .themes button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 2px;font-size:14px;font-weight:800;color:var(--ink);font-family:inherit;line-height:1.25;touch-action:manipulation;word-break:keep-all}
+  .themes button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .stat{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:16px;font-weight:800;margin:2px 0 8px;flex-wrap:wrap}
+  .stat small{font-size:13px;color:var(--sub);font-weight:700}
+  .legend{font-size:13px;color:var(--sub);font-weight:700;margin:0 0 8px}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 3px 0 6px;vertical-align:-1px}
+  .board{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;perspective:1000px;padding:4px}
+  .photo{position:absolute;inset:0;border-radius:18px;background-size:cover;background-position:center;z-index:0;box-shadow:0 3px 10px rgba(0,0,0,.2)}
+  .c{position:relative;z-index:1;min-height:104px;cursor:pointer;transform-style:preserve-3d;transition:transform .35s;touch-action:manipulation}
+  .c.up,.c.done{transform:rotateY(180deg)}
+  .f{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;
+    display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;word-break:keep-all}
+  .f.q{background:linear-gradient(135deg,rgba(59,102,224,.66),rgba(36,71,181,.74));color:#fff;font-size:30px;font-weight:800;text-shadow:0 2px 6px rgba(0,0,0,.55);border:1.5px solid rgba(255,255,255,.55);backdrop-filter:blur(.5px)}
+  .f.a{transform:rotateY(180deg);font-size:15px;font-weight:800;line-height:1.35;border:3px solid;background:#fff}
+  .c.term .f.a{border-color:var(--term);color:var(--term)}
+  .c.desc .f.a{border-color:var(--desc);color:var(--desc);background:#fff7ed}
+  .c.done .f.a{border-color:var(--ok);background:rgba(234,247,238,.80);color:#14532d}
+  .c.shake{animation:sh .3s}
+  @keyframes sh{25%{margin-left:-4px}75%{margin-left:4px}}
+  .toast{min-height:58px;margin:10px 0 0;padding:10px 12px;border-radius:14px;background:#fff4c2;font-size:16px;line-height:1.5;font-weight:700;word-break:keep-all;display:flex;align-items:center}
+  .toast.bad{background:#fff1ef;color:#b3261e}
+  .btns{display:flex;gap:8px;margin-top:10px}
+  .btns button{flex:1;height:50px;border-radius:14px;border:2px solid var(--line);background:#fff;font-size:16px;font-weight:800;font-family:inherit;touch-action:manipulation;color:var(--ink)}
+  .btns button.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+  .end{display:none;margin-top:12px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px}
+  .end.show{display:block}
+  .credit{font-size:12px;line-height:1.5;color:var(--sub);margin:14px 2px 0;word-break:keep-all}
+  .end h2{margin:0 0 6px;font-size:22px}
+  .end p{margin:4px 0;font-size:17px;line-height:1.5}
+  .end ul{margin:8px 0 0;padding-left:20px}
+  .end li{font-size:16px;line-height:1.5;margin:3px 0;word-break:keep-all}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="row"><h1>🎮 짝 맞추기 메모리게임</h1><span class="pg">page 4</span></div>
+  <div class="links"><a href="index.html">🗂 카드 1부</a> · <a href="index2.html">2부</a> · <a href="index3.html">📖 개념 p.3</a> · <a href="index5.html">🎬 p.5</a> · <a href="index6.html">🏯 p.6</a> · <a href="index7.html">🚂 p.7</a> · <button id="snd" style="border:0;background:none;color:var(--sub);font-size:14px;font-weight:800;font-family:inherit;padding:4px 0">🔔 소리 켬</button></div>
+
+  <div class="themes" id="themes"></div>
+  <div class="stat"><span id="s1"></span><span id="s2"></span></div>
+  <p class="legend">카드를 두 장씩 뒤집어 짝을 찾으세요. <i style="background:var(--term)"></i>용어 <i style="background:var(--desc)"></i>설명</p>
+
+  <div class="board" id="board"></div>
+  <div class="toast" id="toast">카드를 눌러 시작하세요. 짝이 맞으면 노트 내용이 여기에 나옵니다.</div>
+
+  <div class="end" id="end"></div>
+
+  <p class="credit">카드 배경 사진(조선 시대 책, 위키미디어 커먼스 · 크기를 줄이고 일부를 잘라 사용): 사상·상업 = 열하일기 조선광문회본(퍼블릭도메인) · 세금·경제 = 경국대전 권지일(국립민속박물관, 공공누리 제1유형) · 삼정·봉기 = 목민심서(Jocelyndurrey, CC BY-SA 4.0) · 실학자 = 목민심서(Mokminsimseo.jpg, CC BY-SA 3.0) · 영조·정조 = 화성성역의궤(국립중앙박물관 e뮤지엄, 공공누리 제1유형) · 예송·환국 = 조선왕조실록과 책상자(Salamander724, 퍼블릭도메인)</p>
+
+  <div class="btns">
+    <button id="again" class="pri">🔄 다시 섞기</button>
+  </div>
+</div>
+
+<script>
+/* 모든 짝은 조선 후기 요약 노트에서만 가져옴. [용어, 설명, 노트 한 줄, 쪽] */
+const THEMES = [
+ {id:'merchant',name:'사상·상업',pairs:[
+  ['송상','개성 · 인삼','송상 = 개성(인삼)','p.3'],
+  ['경강상인','한강 · 운송','경강상인 = 한강(운송)','p.3'],
+  ['만상','의주 · 청과 무역','만상 = 의주(청과 무역)','p.3'],
+  ['내상','동래 · 일본과 무역','내상 = 동래(일본과 무역)','p.3'],
+  ['객주·여각','포구 · 위탁 판매·숙박','포구에선 객주·여각(위탁 판매·숙박·돈 빌려주기)','p.3'],
+  ['공인','관청에 물건 대 주는 상인','공인 = 대동법 이후 관청에 물건 대 주는 상인','p.3']]},
+ {id:'tax',name:'세금·경제',pairs:[
+  ['영정법','풍년·흉년 상관없이 쌀 4~6두','영정법(인조 1635): 풍년·흉년 상관없이 토지 1결당 쌀 4~6두로 고정','p.3'],
+  ['대동법','특산물 대신 토지 1결당 쌀 12두','대동법: 특산물 대신 토지 1결당 쌀 12두(또는 베·동전)','p.3'],
+  ['균역법','군포 1년 2필 → 1필','균역법(영조 1750): 군포 1년 2필 → 1필','p.3'],
+  ['결작','토지 1결당 2두','균역법에서 모자란 만큼 결작(1결당 2두)으로 채움','p.3'],
+  ['선혜청','대동법 담당 관청','대동법은 선혜청이 담당','p.3'],
+  ['상평통보','동전이 모자라는 전황 발생','상평통보: 숙종 때 전국 유통 → 동전이 모자라는 전황 발생','p.3']]},
+ {id:'peasant',name:'삼정·봉기',pairs:[
+  ['백골징포','죽은 사람에게 군포를 걷음','군정의 문란: 죽은 사람(백골징포)에게 걷음','p.2'],
+  ['황구첨정','어린아이에게 군포를 걷음','군정의 문란: 어린아이(황구첨정)에게 걷음','p.2'],
+  ['인징','이웃에게 떠넘김','군정의 문란: 이웃(인징)에게 떠넘김','p.2'],
+  ['족징','친척에게 떠넘김','군정의 문란: 친척(족징)에게 떠넘김','p.2'],
+  ['홍경래의 난','1811 · 평안도','1811 홍경래 = 평안도','p.2'],
+  ['임술 농민 봉기','1862 · 진주 → 삼정이정청','1862 임술 = 진주 → 삼정이정청','p.2']]},
+ {id:'silhak',name:'실학자',pairs:[
+  ['유형원','균전론 · 반계수록','유형원: 반계수록 · 균전론(신분에 따라 토지를 나눠 주자)','p.4'],
+  ['이익','한전론 · 6좀','이익: 성호사설 · 한전론(영업전은 사고팔지 못하게) · 나라를 좀먹는 6좀','p.4'],
+  ['정약용','여전론 · 거중기','정약용: 여전론(마을 단위로 함께 짓고 일한 만큼 나누자) · 거중기','p.4'],
+  ['홍대용','지전설 (지구가 돈다)','홍대용: 임하경륜·의산문답 · 지전설 · 중국 중심 세계관 비판','p.4'],
+  ['박제가','소비를 우물에 비유','박제가: 북학의 · 청 문물 수용 · 소비를 우물에 비유(퍼 써야 물이 찬다)','p.4'],
+  ['박지원','열하일기 · 양반전','박지원: 열하일기·양반전 · 수레·선박 이용 · 화폐 유통 · 양반 비판','p.4']]},
+ {id:'king',name:'영조·정조',pairs:[
+  ['탕평비','성균관 앞에 세움 (1742)','영조: 성균관 앞에 탕평비(1742)','p.1'],
+  ['규장각','왕실 도서관 + 정책 연구 (1776)','정조: 규장각(1776) = 왕실 도서관 + 정책 연구','p.1'],
+  ['장용영','왕의 친위 부대','정조: 장용영 = 왕의 친위 부대','p.1'],
+  ['신해통공','육의전 빼고 금난전권 폐지 (1791)','정조: 신해통공(1791) = 육의전 빼고 시전 상인의 금난전권 폐지','p.1'],
+  ['초계문신제','젊은 관리 재교육','정조: 초계문신제 = 젊은 관리 재교육','p.1'],
+  ['수원 화성','1796 완공 · 정약용 거중기','정조: 수원 화성 건설(1796 완공, 정약용 거중기)','p.1']]},
+ {id:'faction',name:'예송·환국',pairs:[
+  ['기해예송','1659 · 효종 사망 · 서인 승','기해예송(1659): 효종 사망, 서인 1년 · 남인 3년 → 서인 승','p.1'],
+  ['갑인예송','1674 · 효종비 사망 · 남인 승','갑인예송(1674): 효종비 사망, 서인 9개월 · 남인 1년 → 남인 승','p.1'],
+  ['경신환국','1680 · 남인 → 서인','경신환국 1680 · 남인 → 서인','p.1'],
+  ['기사환국','1689 · 서인 → 남인','기사환국 1689 · 서인 → 남인 (송시열 죽음)','p.1'],
+  ['갑술환국','1694 · 남인 → 서인','갑술환국 1694 · 남인 → 서인','p.1'],
+  ['세도 정치','안동 김씨 · 풍양 조씨','세도 정치(순조·헌종·철종, 약 60년): 안동 김씨 · 풍양 조씨','p.2']]}
+];
+const $=id=>document.getElementById(id);
+const KEY='kh_game_v1';
+let G; try{G=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){G={};}
+G.best=G.best||{}; G.theme=G.theme||THEMES[0].id;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(G));}catch(e){}};
+
+/* 효과음 (카드 공용 설정 kh_sound 공유) */
+let AC=null, soundOn=true;
+try{ soundOn = localStorage.getItem('kh_sound')!=='off'; }catch(e){}
+function tone(freqs,gap,dur,vol,type){
+  if(!soundOn) return;
+  try{
+    AC = AC || new (window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==='suspended') AC.resume();
+    const t=AC.currentTime;
+    freqs.forEach((f,k)=>{
+      const o=AC.createOscillator(), g=AC.createGain(), s=t+k*gap;
+      o.type=type||'sine'; o.frequency.value=f;
+      g.gain.setValueAtTime(0,s); g.gain.linearRampToValueAtTime(vol,s+0.01);
+      g.gain.exponentialRampToValueAtTime(0.001,s+dur);
+      o.connect(g); g.connect(AC.destination); o.start(s); o.stop(s+dur+0.05);
+    });
+  }catch(e){}
+}
+const sMatch=()=>tone([1318.5,1760],0.09,0.45,0.25);
+const sMiss=()=>tone([300,240],0.1,0.25,0.15,'triangle');
+const sWin=()=>tone([1046.5,1318.5,1568,2093],0.12,0.5,0.25);
+function showSound(){ $('snd').textContent = soundOn ? '🔔 소리 켬' : '🔕 소리 끔'; }
+$('snd').onclick=()=>{ soundOn=!soundOn; try{localStorage.setItem('kh_sound',soundOn?'on':'off');}catch(e){} showSound(); sMatch(); };
+
+/* 테마별 배경 사진 (위키미디어 커먼스, 퍼블릭도메인/CC0) */
+const IMG={merchant:['bg_merchant.jpg','0% center'],tax:['bg_tax.jpg','center top'],peasant:['bg_peasant.jpg','30% center'],silhak:['bg_silhak.jpg','center'],king:['bg_king.jpg','center'],faction:['bg_faction.jpg','center']};
+
+/* 게임 상태 */
+let theme, deck, first=null, lock=false, moves=0, matched=0, startT=0, timer=null;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function esc(s){return s.replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));}
+function fmt(sec){return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');}
+
+function renderThemes(){
+  $('themes').innerHTML = THEMES.map(t=>`<button data-id="${t.id}" class="${t.id===G.theme?'on':''}">${t.name}</button>`).join('');
+  $('themes').querySelectorAll('button').forEach(b=>b.onclick=()=>{G.theme=b.dataset.id;save();renderThemes();start();});
+}
+function stats(){
+  const n=theme.pairs.length, best=G.best[theme.id];
+  $('s1').textContent=`시도 ${moves} · 맞춘 짝 ${matched}/${n}`;
+  $('s2').innerHTML=`<small>${best?'최고 '+best.moves+'회 · '+fmt(best.sec):'최고 기록 없음'}</small>`;
+}
+function start(){
+  theme=THEMES.find(t=>t.id===G.theme)||THEMES[0];
+  deck=[];
+  theme.pairs.forEach((p,i)=>{deck.push({k:i,kind:'term',text:p[0]});deck.push({k:i,kind:'desc',text:p[1]});});
+  shuffle(deck);
+  first=null; lock=false; moves=0; matched=0; startT=0; clearInterval(timer); timer=null;
+  $('end').className='end'; $('end').innerHTML='';
+  const t=$('toast'); t.className='toast'; t.textContent='카드를 눌러 시작하세요. 짝이 맞으면 노트 내용이 여기에 나옵니다.';
+  $('board').innerHTML = '<div class="photo" style="background-image:url(images/'+IMG[theme.id][0]+');background-position:'+IMG[theme.id][1]+'"></div>' + deck.map((c,i)=>
+    `<div class="c ${c.kind}" data-i="${i}"><div class="f q">?</div><div class="f a">${esc(c.text)}</div></div>`).join('');
+  $('board').querySelectorAll('.c').forEach(el=>el.addEventListener('click',()=>flip(el)));
+  stats();
+}
+function flip(el){
+  if(lock||el.classList.contains('up')||el.classList.contains('done')) return;
+  if(!startT){ startT=Date.now(); timer=setInterval(()=>{},1000); }
+  el.classList.add('up');
+  const c=deck[+el.dataset.i];
+  if(!first){ first={el,c}; return; }
+  moves++;
+  const a=first, b={el,c}; first=null;
+  if(a.c.k===b.c.k && a.c.kind!==b.c.kind){
+    [a.el,b.el].forEach(e=>{e.classList.remove('up');e.classList.add('done');});
+    matched++; sMatch();
+    const p=theme.pairs[c.k], t=$('toast');
+    t.className='toast'; t.textContent=`✅ ${p[2]} (노트 ${p[3]})`;
+    stats();
+    if(matched===theme.pairs.length) finish();
+  }else{
+    lock=true; sMiss();
+    [a.el,b.el].forEach(e=>e.classList.add('shake'));
+    const t=$('toast'); t.className='toast bad'; t.textContent='❌ 짝이 아니에요. 두 카드를 기억해 두세요!';
+    stats();
+    setTimeout(()=>{ [a.el,b.el].forEach(e=>{e.classList.remove('up','shake');}); lock=false; },950);
+  }
+}
+function finish(){
+  clearInterval(timer);
+  const sec=Math.round((Date.now()-startT)/1000), n=theme.pairs.length;
+  const prev=G.best[theme.id];
+  const better=!prev||moves<prev.moves||(moves===prev.moves&&sec<prev.sec);
+  if(better){G.best[theme.id]={moves,sec};save();}
+  sWin(); stats();
+  const stars = moves<=n+2?'⭐⭐⭐':(moves<=n*2?'⭐⭐':'⭐');
+  const e=$('end');
+  e.className='end show';
+  e.innerHTML=`<h2>🎉 완료! ${stars}</h2>
+    <p>시도 <b>${moves}회</b> · 시간 <b>${fmt(sec)}</b>${better?' · <b style="color:#c2410c">새 최고 기록!</b>':''}</p>
+    <p style="font-size:14px;color:#6b7280">⭐⭐⭐ = ${n+2}회 이하 · ⭐⭐ = ${n*2}회 이하</p>
+    <p style="margin-top:10px"><b>이번 판 정리 (${esc(theme.name)})</b></p>
+    <ul>${theme.pairs.map(p=>`<li>${esc(p[2])} <span style="color:#6b7280">(${p[3]})</span></li>`).join('')}</ul>`;
+  e.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+$('again').onclick=start;
+showSound(); renderThemes(); start();
+</script>
+</body>
+</html>

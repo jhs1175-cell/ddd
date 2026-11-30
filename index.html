@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>조선 후기 한국사 · 1 암기카드 1부</title>
+<style>
+  :root{--bg:#fffdf5;--ink:#1f2430;--sub:#6b7280;--line:#e5dfc8;--front:#ffffff;--back:#fff4c2;--accent:#2f5bd8;}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    overscroll-behavior:none}
+  .app{max-width:520px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;padding:12px 14px 14px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .title{font-size:15px;color:var(--sub);font-weight:600}
+  .count{font-size:26px;font-weight:800;letter-spacing:.5px}
+  .bar{height:6px;background:var(--line);border-radius:3px;margin:8px 0 12px;overflow:hidden}
+  .bar>i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+  .stage{flex:1;min-height:0;perspective:1200px;touch-action:pan-y}
+  .card{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .45s;cursor:pointer}
+  .card.flipped{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    border:2px solid var(--line);border-radius:20px;padding:20px 18px;overflow-y:auto;
+    box-shadow:0 6px 18px rgba(0,0,0,.08);display:flex;flex-direction:column}
+  .front{background:var(--front)}
+  .back{background:var(--back);transform:rotateY(180deg)}
+  .tag{align-self:flex-start;font-size:14px;font-weight:700;color:#fff;background:var(--accent);padding:3px 10px;border-radius:999px;margin-bottom:14px}
+  .q{font-size:24px;line-height:1.5;font-weight:700;word-break:keep-all;margin:0 0 14px}
+  .choices{list-style:none;margin:0;padding:0}
+  .choices li{font-size:21px;line-height:1.45;padding:9px 12px;margin-bottom:8px;border:1.5px solid var(--line);border-radius:12px;background:#faf8ef;word-break:keep-all}
+  .hint{margin-top:auto;padding-top:12px;text-align:center;font-size:14px;color:var(--sub)}
+  .lbl{font-size:14px;font-weight:700;color:var(--sub);margin:0 0 4px}
+  .ans{font-size:30px;font-weight:800;color:#b3261e;margin:0 0 16px;word-break:keep-all;line-height:1.35}
+  .exp{font-size:20px;line-height:1.55;margin:0 0 16px;word-break:keep-all}
+  .src{font-size:18px;font-weight:700;color:var(--accent)}
+  .stat{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 0;font-size:16px;font-weight:700;color:var(--ink)}
+  .stat button{border:0;background:none;color:var(--sub);font-size:13px;text-decoration:underline;padding:6px 2px;touch-action:manipulation}
+  .judge{display:flex;gap:10px;margin-top:12px}
+  .judge button{flex:1;height:54px;border-radius:16px;font-size:19px;font-weight:800;border:2px solid;touch-action:manipulation}
+  .judge .bad{background:#fff1ef;color:#b3261e;border-color:#f1b5ae}
+  .judge .good{background:#eaf7ee;color:#1e7a3c;border-color:#a9d9b8}
+  .judge button:active{transform:scale(.97)}
+  .nav{display:flex;gap:10px;margin-top:10px}
+  .nav button{flex:1;height:60px;border:0;border-radius:16px;font-size:20px;font-weight:700;
+    background:#fff;color:var(--ink);border:2px solid var(--line);touch-action:manipulation}
+  .nav button.flip{flex:1.3;background:var(--accent);color:#fff;border-color:var(--accent)}
+  .nav button:active{transform:scale(.97)}
+  .nav button:disabled{opacity:.35}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <div class="title">카드 1부(1~10) · <a href="index2.html" style="color:var(--accent);font-weight:800;text-decoration:none">2부 ▶</a> · <a href="index3.html" style="color:var(--accent);font-weight:800;text-decoration:none">📖p.3</a> · <a href="index4.html" style="color:var(--accent);font-weight:800;text-decoration:none">🎮p.4</a> · <a href="index5.html" style="color:var(--accent);font-weight:800;text-decoration:none">🎬p.5</a></div>
+    <div class="count" id="count">1 / 20</div>
+  </div>
+  <div class="stat"><span id="stat"></span><span><button id="snd">🔔 소리 켬</button> <button id="reset">기록 초기화</button></span></div>
+  <div class="bar"><i id="prog"></i></div>
+  <div class="stage" id="stage">
+    <div class="card" id="card">
+      <div class="face front" id="front"></div>
+      <div class="face back" id="back"></div>
+    </div>
+  </div>
+  <div class="judge">
+    <button id="bad" class="bad">😵 헷갈려요</button>
+    <button id="good" class="good">✅ 알아요</button>
+  </div>
+  <div class="nav">
+    <button id="prev">◀ 이전</button>
+    <button id="flip" class="flip">뒤집기</button>
+    <button id="next">다음 ▶</button>
+  </div>
+</div>
+
+<script>
+const CARDS = [
+{n:1,t:"객관식",q:"영조 때 시행된 정책은?",c:["① 규장각 설치","② 신해통공","③ 균역법","④ 장용영 설치","⑤ 초계문신제"],a:"③",e:"균역법(1750)은 영조 때 시행되었다. 나머지는 모두 정조 때다.",s:"p.1"},
+{n:2,t:"객관식",q:"정조 때 있었던 일이 아닌 것은?",c:["① 규장각 설치","② 장용영 설치","③ 수원 화성 건설","④ 탕평비 건립","⑤ 신해통공"],a:"④",e:"탕평비(1742)는 영조 때 세웠다. ①②③⑤는 정조 때 일이다.",s:"p.1"},
+{n:3,t:"객관식",q:"풍년·흉년과 관계없이 토지 1결당 쌀 4~6두로 고정한 제도는?",c:["① 영정법","② 대동법","③ 균역법","④ 속대전","⑤ 대전통편"],a:"①",e:"영정법(인조 1635)은 전세를 고정했다. ②는 공납, ③은 군포 개편이고, ④⑤는 법전이다.",s:"p.1, p.3"},
+{n:4,t:"객관식",q:"대동법에 대한 설명으로 옳은 것은?",c:["① 군포를 1년 1필로 줄였다.","② 선혜청이 담당했다.","③ 풍흉과 관계없이 쌀 4~6두를 걷었다.","④ 인조 때 처음 시행되었다.","⑤ 영조 때 시작되었다."],a:"②",e:"대동법은 선혜청이 담당했다. ①⑤는 균역법, ③④는 영정법이고, 대동법은 광해군 때 경기도에서 시작되었다.",s:"p.3"},
+{n:5,t:"객관식",q:"홍경래의 난에 대한 설명으로 옳은 것은?",c:["① 철종 때 일어났다.","② 진주에서 시작되었다.","③ 평안도 사람 차별과 세도 정치가 배경이었다.","④ 안핵사 박규수가 파견되었다.","⑤ 경상 우병사 백낙신의 수탈이 원인이었다."],a:"③",e:"홍경래의 난(1811, 순조)은 평안도 차별과 세도 정치가 배경이다. ①②④⑤는 임술 농민 봉기(1862)의 내용이다.",s:"p.2"},
+{n:6,t:"객관식",q:"중상학파(북학파)에 속하는 학자와 그 주장이 바르게 짝지어진 것은?",c:["① 유형원 – 균전론","② 이익 – 한전론","③ 정약용 – 여전론","④ 홍대용 – 지전설","⑤ 유수원 – 여전론"],a:"④",e:"홍대용은 중상학파이고 지전설을 주장했다. ①②③은 중농학파의 토지 개혁론이고, ⑤의 여전론은 유수원이 아니라 정약용의 주장이다.",s:"p.4"},
+{n:7,t:"객관식",q:"기해예송(1659)에 대한 설명으로 옳은 것은?",c:["① 효종비의 사망이 계기였다.","② 서인이 9개월을 주장했다.","③ 남인이 3년을 주장했다.","④ 남인이 승리했다.","⑤ 숙종 때 일어났다."],a:"③",e:"기해예송에서 남인은 3년, 서인은 1년을 주장했고 서인이 이겼다. ①②④는 갑인예송의 내용이고, 예송은 현종 때 일어났다.",s:"p.1"},
+{n:8,t:"객관식",q:"숙종 때 환국과 정권 변화가 바르게 연결된 것은?",c:["① 경신환국(1680) – 서인에서 남인으로","② 기사환국(1689) – 남인에서 서인으로","③ 갑술환국(1694) – 남인에서 서인으로","④ 경신환국(1689) – 남인에서 서인으로","⑤ 갑술환국(1680) – 서인에서 남인으로"],a:"③",e:"갑술환국(1694)은 남인에서 서인으로 정권이 바뀐 사건이다. ①은 방향이 반대이고, ②는 기사환국이 서인에서 남인으로 바뀐 것이어서 반대이며, ④⑤는 연도가 틀렸다.",s:"p.1"},
+{n:9,t:"단답형",q:"임술 농민 봉기(1862) 뒤 정부가 삼정의 문란을 바로잡으려고 설치한 기구는?",c:null,a:"삼정이정청",e:"노트에 \"1862 임술 = 진주 → 삼정이정청\"으로 정리되어 있다. 홍경래의 난은 관군에 진압되었다.",s:"p.2"},
+{n:10,t:"단답형",q:"정조가 1791년에 육의전을 빼고 시전 상인의 금난전권을 폐지한 조치는?",c:null,a:"신해통공",e:"신해통공은 정조 때(1791)의 조치다. 영조의 조치와 혼동하지 않아야 한다.",s:"p.1"}
+];
+
+const $ = id => document.getElementById(id);
+const card=$('card'), front=$('front'), back=$('back'), stage=$('stage');
+/* 상태: queue(카드 순서·인덱스), pos(현재 위치), st(체크: known/confused), seen(오늘 본 카드) */
+const KEY='kh_state_v2_p1', N=CARDS.length, OFFSET=0;
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+function freshState(){return {queue:CARDS.map((_,k)=>k),pos:0,st:{},seenDate:today(),seen:[]};}
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY));}catch(e){S=null;}
+if(!S||!Array.isArray(S.queue)||!S.queue.length||S.queue.some(x=>!(x>=0&&x<N))) S=freshState();
+S.st=S.st||{}; S.seen=Array.isArray(S.seen)?S.seen:[];
+if(S.seenDate!==today()){S.seenDate=today();S.seen=[];}   // '오늘 본 카드'는 날짜가 바뀌면 0부터
+S.pos=Math.min(Math.max(S.pos|0,0),S.queue.length-1);
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+const remainingList=()=>CARDS.map((_,k)=>k).filter(k=>S.st[k]!=='known');
+
+function esc(s){return s.replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));}
+
+function render(){
+  const k = S.queue[S.pos], c = CARDS[k];
+  if(!S.seen.includes(k)) S.seen.push(k);
+  const mark = S.st[k]==='confused' ? ' · 헷갈림' : (S.st[k]==='known' ? ' · 알아요' : '');
+  front.innerHTML =
+    `<span class="tag">${c.n}번 · ${c.t}${mark}</span>`+
+    `<p class="q">${esc(c.q)}</p>`+
+    (c.c ? `<ul class="choices">${c.c.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>` : '')+
+    `<div class="hint">탭하면 정답 확인 · 옆으로 밀면 다음 카드</div>`;
+  back.innerHTML =
+    `<span class="tag">${c.n}번 · 정답</span>`+
+    `<p class="lbl">정답</p><p class="ans">${esc(c.a)}</p>`+
+    `<p class="lbl">해설</p><p class="exp">${esc(c.e)}</p>`+
+    `<p class="lbl">근거</p><p class="src">노트 ${esc(c.s)}</p>`+
+    `<div class="hint">탭하면 문제로 돌아가기</div>`;
+  const rem = remainingList().length;
+  $('count').textContent = `${c.n-OFFSET} / ${N}`;
+  $('prog').style.width = ((c.n-OFFSET)/N*100)+'%';
+  $('stat').textContent = rem===0 ? `오늘 본 카드 ${S.seen.length} · 🎉 이 부 모두 완료` : `오늘 본 카드 ${S.seen.length} · 남은 카드 ${rem}`;
+  $('prev').disabled = S.pos===0;
+  $('next').disabled = S.pos===S.queue.length-1 && rem===0;
+  front.scrollTop = 0; back.scrollTop = 0;
+  save();
+}
+/* 효과음: 카드가 넘어갈 때 '띠링' (외부 파일 없이 브라우저에서 직접 생성) */
+let AC=null, soundOn=true;
+try{ soundOn = localStorage.getItem('kh_sound')!=='off'; }catch(e){}
+function chime(){
+  if(!soundOn) return;
+  try{
+    AC = AC || new (window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==='suspended') AC.resume();
+    const t=AC.currentTime;
+    [[1318.5,0],[1760,0.09]].forEach(([f,d])=>{
+      const o=AC.createOscillator(), g=AC.createGain();
+      o.type='sine'; o.frequency.value=f;
+      g.gain.setValueAtTime(0,t+d);
+      g.gain.linearRampToValueAtTime(0.25,t+d+0.01);
+      g.gain.exponentialRampToValueAtTime(0.001,t+d+0.45);
+      o.connect(g); g.connect(AC.destination);
+      o.start(t+d); o.stop(t+d+0.5);
+    });
+  }catch(e){}
+}
+function showSound(){ $('snd').textContent = soundOn ? '🔔 소리 켬' : '🔕 소리 끔'; }
+function go(d){
+  if(d<0){ if(S.pos===0) return; S.pos--; }
+  else if(S.pos<S.queue.length-1){ S.pos++; }
+  else {                                   // 큐 끝: 아직 '알아요' 아닌 카드를 이어서 다시 돌린다
+    let r=remainingList(); if(!r.length) return;
+    const cur=S.queue[S.pos], o=r.filter(x=>x!==cur); r=o.length?o:r;
+    S.queue.push(...r); S.pos++;
+  }
+  card.style.transition='none'; card.classList.remove('flipped');
+  void card.offsetWidth; card.style.transition='';
+  chime();
+  render();
+}
+/* 체크: 헷갈려요 = 3장 뒤에 다시 / 알아요 = 다시 안 나옴 */
+function mark(status){
+  const k=S.queue[S.pos];
+  S.st[k]=status;
+  S.queue=S.queue.filter((x,idx)=>idx<=S.pos||x!==k);          // 앞으로 남은 같은 카드 제거
+  if(status==='confused') S.queue.splice(Math.min(S.pos+4,S.queue.length),0,k);  // 사이에 3장
+  const before=S.pos; go(1); if(S.pos===before) render();
+}
+function flip(){card.classList.toggle('flipped');}
+
+$('prev').onclick=()=>go(-1);
+$('next').onclick=()=>go(1);
+$('flip').onclick=flip;
+showSound();
+$('snd').onclick=()=>{ soundOn=!soundOn; try{localStorage.setItem('kh_sound',soundOn?'on':'off');}catch(e){} showSound(); chime(); };
+$('bad').onclick=()=>mark('confused');
+$('good').onclick=()=>mark('known');
+$('reset').onclick=()=>{ if(confirm('체크 기록과 오늘 본 카드 기록을 모두 지울까요?')){ S=freshState(); card.classList.remove('flipped'); render(); } };
+
+/* 탭 = 뒤집기, 좌우 스와이프 = 이전/다음 */
+let sx=0,sy=0,moved=false,active=false;
+stage.addEventListener('pointerdown',e=>{active=true;moved=false;sx=e.clientX;sy=e.clientY;});
+stage.addEventListener('pointermove',e=>{
+  if(!active)return;
+  if(Math.abs(e.clientX-sx)>10||Math.abs(e.clientY-sy)>10) moved=true;
+});
+stage.addEventListener('pointerup',e=>{
+  if(!active)return; active=false;
+  const dx=e.clientX-sx, dy=e.clientY-sy;
+  if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.3){ go(dx<0?1:-1); }
+  else if(!moved){ flip(); }
+});
+stage.addEventListener('pointercancel',()=>{active=false;});
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight')go(1);
+  else if(e.key==='ArrowLeft')go(-1);
+  else if(e.key===' '||e.key==='Enter'){e.preventDefault();flip();}
+});
+render();
+</script>
+</body>
+</html>

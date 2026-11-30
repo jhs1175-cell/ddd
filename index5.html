@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>조선 후기 한국사 · 5 역사 스토리보드</title>
+<style>
+  :root{--bg:#fffdf5;--ink:#1f2430;--sub:#6b7280;--line:#e5dfc8;--accent:#2f5bd8;--a1:#2f5bd8;--a2:#c2410c}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;overscroll-behavior:none}
+  .app{max-width:520px;margin:0 auto;padding:10px 12px 30px}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  h1{font-size:20px;margin:0}
+  .pg{font-size:14px;font-weight:800;color:var(--sub)}
+  .links{font-size:14px;margin:4px 0 8px;font-weight:800}
+  .links a{color:var(--accent);text-decoration:none}
+  .film{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none}
+  .film::-webkit-scrollbar{display:none}
+  .film button{flex:0 0 auto;width:38px;height:38px;border-radius:10px;border:2px solid var(--line);background:#fff;font-size:15px;font-weight:800;color:var(--ink);font-family:inherit;touch-action:manipulation}
+  .film button.act2{background:#fff1e6}
+  .film button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .film button.seen:not(.on){border-color:#9db3f2}
+  .act{font-size:13px;font-weight:800;color:var(--sub);margin:0 0 6px}
+  .count{font-size:15px;font-weight:800}
+  .panel{background:#fff;border:2px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 5px 16px rgba(0,0,0,.08);touch-action:pan-y}
+  .art{position:relative;height:210px;background:linear-gradient(135deg,#dbe4ff,#fde7c8);background-size:cover;background-position:center;display:flex;align-items:flex-end}
+  .art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.65))}
+  .era{position:absolute;top:10px;left:10px;z-index:2;background:rgba(255,255,255,.92);border-radius:999px;padding:4px 12px;font-size:15px;font-weight:800}
+  .no{position:absolute;top:10px;right:10px;z-index:2;background:rgba(0,0,0,.6);color:#fff;border-radius:10px;padding:3px 10px;font-size:15px;font-weight:800}
+  .emo{position:absolute;z-index:1;right:14px;top:44px;font-size:64px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
+  .ttl{position:relative;z-index:2;margin:0;padding:12px 14px;color:#fff;font-size:24px;line-height:1.3;font-weight:800;text-shadow:0 2px 6px rgba(0,0,0,.6);word-break:keep-all}
+  .star{color:#ffc34d}
+  .body{padding:14px 14px 16px}
+  .narr{font-size:18px;line-height:1.65;margin:0 0 12px;word-break:keep-all}
+  .narr b{background:#fff1a8;padding:0 3px;border-radius:3px}
+  .bubbles{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+  .bub{max-width:88%;padding:9px 13px;border-radius:16px;font-size:17px;line-height:1.5;font-weight:700;word-break:keep-all;position:relative}
+  .bub small{display:block;font-size:12px;font-weight:800;opacity:.7;margin-bottom:1px}
+  .bub.l{align-self:flex-start;background:#eaf0ff;border:1.5px solid #c8d3fb;border-bottom-left-radius:4px}
+  .bub.r{align-self:flex-end;background:#fff0e6;border:1.5px solid #f5cba7;border-bottom-right-radius:4px}
+  .hint{font-size:12px;color:var(--sub);text-align:right;margin:-2px 2px 8px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+  .chip{background:#eef2ff;border:1.5px solid #c8d3fb;border-radius:999px;padding:4px 11px;font-size:15px;font-weight:800}
+  table{width:100%;border-collapse:collapse;margin:8px 0;font-size:15px}
+  th,td{border:1.5px solid var(--line);padding:7px 7px;text-align:left;vertical-align:top;line-height:1.4;word-break:keep-all}
+  th{background:#e8edf9}
+  .memo{background:#fff4c2;border-radius:12px;padding:10px 13px;margin:10px 0 0;font-size:16px;line-height:1.55;font-weight:700;box-shadow:0 3px 8px rgba(0,0,0,.08);word-break:keep-all}
+  .memo small{display:block;font-size:12px;color:var(--sub);font-weight:800}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;padding-top:10px;border-top:1.5px dashed var(--line);font-size:15px;font-weight:800}
+  .src{color:var(--accent)}
+  .next{color:var(--sub);font-size:14px;text-align:right;word-break:keep-all}
+  .nav{display:flex;gap:8px;margin-top:12px}
+  .nav button{flex:1;height:58px;border-radius:16px;border:2px solid var(--line);background:#fff;font-size:19px;font-weight:800;font-family:inherit;color:var(--ink);touch-action:manipulation}
+  .nav button.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+  .nav button:disabled{opacity:.35}
+  .nav button:active{transform:scale(.97)}
+  .tools{display:flex;gap:8px;margin-top:8px}
+  .tools button{flex:1;height:44px;border-radius:12px;border:2px solid var(--line);background:#fff;font-size:15px;font-weight:800;font-family:inherit;color:var(--ink);touch-action:manipulation}
+  .tools button.on{background:#eaf7ee;border-color:#a9d9b8;color:#1e7a3c}
+  .credit{font-size:12px;line-height:1.5;color:var(--sub);margin:16px 2px 0;word-break:keep-all}
+  @keyframes in{from{opacity:0;transform:translateX(var(--dx,20px))}to{opacity:1;transform:none}}
+  .panel.anim{animation:in .28s}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="row"><h1>🎬 역사 스토리보드</h1><span class="pg">page 5</span></div>
+  <div class="links"><a href="index.html">🗂 카드 1부</a> · <a href="index2.html">2부</a> · <a href="index3.html">📖 p.3</a> · <a href="index4.html">🎮 p.4</a> · <a href="index6.html">🏯 p.6</a> · <a href="index7.html">🚂 p.7</a></div>
+
+  <div class="film" id="film"></div>
+  <div class="row" style="margin-bottom:6px"><span class="act" id="act"></span><span class="count" id="count"></span></div>
+
+  <div class="panel" id="panel"></div>
+
+  <div class="nav">
+    <button id="prev">◀ 이전 장면</button>
+    <button id="next" class="pri">다음 장면 ▶</button>
+  </div>
+  <div class="tools">
+    <button id="play">▶ 자동 재생</button>
+    <button id="reset">처음부터</button>
+  </div>
+
+  <p class="credit">장면 배경 사진(위키미디어 커먼스 · 크기를 줄이고 일부를 잘라 사용): 탕평비(CC0) · 수원 화성(CC0) · 진주성(CC0) · 상평통보(퍼블릭도메인) · 대동여지도 규장각본(퍼블릭도메인) · 열하일기 조선광문회본(퍼블릭도메인) · 목민심서(Jocelyndurrey, CC BY-SA 4.0). 장면 속 말풍선은 노트 내용을 바탕으로 만든 <b>상상 대사</b>입니다. 내용 출처: 조선 후기 요약 노트(4쪽).</p>
+</div>
+
+<script>
+/* 모든 내용은 조선 후기 요약 노트에서만 가져옴. 말풍선은 노트 사실을 풀어쓴 '상상 대사'. */
+const SCENES = [
+{act:1,era:'선조 때',title:'사림이 둘로 갈라지다',emo:'👥',img:null,
+ narr:'선조 때 사림이 <b>이조 전랑 자리</b>를 두고 다투다 <b>동인·서인</b>으로 나뉜다. 동인은 다시 <b>남인·북인</b>으로 갈라진다.',
+ bub:[['동인','전랑 자리는 우리 몫이오!','l'],['서인','무슨 소리, 우리가 맡아야 하오!','r']],
+ chips:['동인·서인','남인·북인','이조 전랑'],memo:'붕당(서로 견제) → 예송 → 환국(한 붕당 독차지) → 탕평(왕이 조정)',
+ page:'p.1',next:'붕당의 힘겨루기는 광해군 때로 이어진다'},
+{act:1,era:'광해군 ~ 인조',title:'북인 정권과 인조반정',emo:'⚔️',img:null,
+ narr:'광해군 때는 <b>북인</b>이 정권을 잡고, 명과 후금 사이에서 <b>중립 외교</b>를 편다. 그러나 <b>인조반정(1623)</b>으로 <b>서인</b>이 집권한다.',
+ bub:[['광해군','명과 후금, 어느 쪽에도 치우치지 않겠다.','l'],['서인','1623년, 우리가 반정을 일으킨다!','r']],
+ chips:['북인 정권','중립 외교','인조반정 1623','서인 집권'],
+ page:'p.1',next:'집권한 서인과 남인은 현종 때 상복 문제로 부딪힌다'},
+{act:1,era:'현종',title:'상복을 몇 년 입나? 예송',emo:'👘',img:null,
+ narr:'현종 때 <b>예송</b>은 왕실 상복을 몇 년 입느냐를 두고 벌인 논쟁이다.',
+ bub:[['서인 (기해예송)','1년이면 되오.','l'],['남인 (기해예송)','3년 입어야 하오!','r']],
+ extra:'<table><tr><th>예송</th><th>계기</th><th>서인</th><th>남인</th><th>결과</th></tr><tr><td>기해예송 1659</td><td>효종 사망</td><td>1년</td><td>3년</td><td>서인 승</td></tr><tr><td>갑인예송 1674</td><td>효종비 사망</td><td>9개월</td><td>1년</td><td>남인 승</td></tr></table>',
+ chips:['기해예송','갑인예송'],
+ page:'p.1',next:'논쟁은 숙종 때 정권 교체(환국)로 번진다'},
+{act:1,era:'숙종',title:'정권이 한꺼번에 뒤집힌다 · 환국',emo:'🔄',star:1,img:null,
+ narr:'<b>환국</b>은 정권을 잡은 붕당이 한꺼번에 바뀌는 것이다. 그 결과 <b>한 붕당이 독차지(일당 전제화)</b>한다. 기사환국 때 송시열이 죽는다.',
+ bub:[['남인','1680, 정권을 서인에게 내준다.','l'],['서인','1689엔 남인에게, 1694엔 다시 우리에게!','r']],
+ extra:'<table><tr><th>환국</th><th>정권 변화</th></tr><tr><td>경신환국 1680</td><td>남인 → 서인</td></tr><tr><td>기사환국 1689</td><td>서인 → 남인</td></tr><tr><td>갑술환국 1694</td><td>남인 → 서인</td></tr></table>',
+ chips:['경신 1680','기사 1689','갑술 1694','일당 전제화'],memo:'노트 표시: ★빈출',
+ page:'p.1',next:'붕당의 독차지를 막으려고 영조가 나선다'},
+{act:1,era:'영조',title:'탕평비를 세우다',emo:'🗿',star:2,img:['images/prev/bg_faction.jpg','center'],
+ narr:'영조는 성균관 앞에 <b>탕평비(1742)</b>를 세우고, 붕당의 근거지 <b>서원</b>을 크게 정리한다. <b>균역법(1750)</b>과 <b>속대전</b>을 펴내고, 신문고를 다시 설치하고, 가혹한 형벌을 폐지하고, 청계천을 준설한다.',
+ bub:[['영조','붕당의 뿌리, 서원부터 정리하라.','l']],
+ chips:['탕평비 1742','서원 정리','균역법 1750','속대전'],
+ page:'p.1',next:'그 뒤를 이은 정조는 더 적극적으로 인재와 군대를 키운다'},
+{act:1,era:'정조',title:'왕이 직접 인재와 군대를 키우다',emo:'🏯',star:3,img:['images/prev/bg_king.jpg','center'],
+ narr:'<b>규장각(1776)</b>은 왕실 도서관이자 정책 연구 기관이고, <b>초계문신제</b>로 젊은 관리를 재교육한다. <b>장용영</b>은 왕의 친위 부대이고, <b>수원 화성</b>은 1796년 완공(정약용 거중기)된다. <b>신해통공(1791)</b>은 육의전을 빼고 시전 상인의 금난전권을 폐지해 사상 활동을 자유롭게 한다. <b>대전통편</b>을 편찬하고 서얼도 등용한다(규장각 검서관 박제가·유득공·이덕무).',
+ bub:[['정조','젊은 인재는 규장각에서 다시 배워라.','l'],['상인','금난전권이 없어졌다! 이제 장사가 자유롭다.','r']],
+ chips:['규장각','초계문신제','장용영','수원 화성','신해통공','대전통편'],
+ memo:'영조 = 탕평비·균역법·속대전<br>정조 = 규장각·장용영·화성·신해통공<br>← 시험에서 자꾸 섞임!!',
+ page:'p.1',next:'정조가 죽은 뒤 나라의 분위기가 달라진다'},
+{act:1,era:'순조 · 헌종 · 철종 (약 60년)',title:'외척이 권력을 독점하다 · 세도 정치',emo:'👑',img:null,
+ narr:'정조가 죽은 뒤 왕의 <b>외척</b> 가문이 권력을 독점한다. <b>안동 김씨·풍양 조씨</b>다. <b>비변사</b>에 권력이 집중되고 과거 시험이 문란해지며 벼슬을 돈으로 사고판다(<b>매관매직</b>).',
+ bub:[['세도가','벼슬은 돈으로 사면 되지.','r']],
+ chips:['안동 김씨','풍양 조씨','비변사','매관매직'],
+ page:'p.2',next:'세금 제도도 무너져 간다'},
+{act:1,era:'세도 정치기',title:'삼정이 무너지다 · 삼정의 문란',emo:'📜',star:2,img:null,
+ narr:'<b>전정</b>은 토지세를 정해진 것보다 훨씬 많이 걷고, <b>군정</b>은 군포를 엉뚱한 사람에게 떠넘기고, <b>환곡</b>은 곡식을 억지로 빌려주고 높은 이자를 받는 사실상 고리대가 된다.',
+ bub:[['백성','죽은 아버지 몫까지 군포를 내라니…','l']],
+ extra:'<table><tr><th>삼정</th><th>문란</th></tr><tr><td>군정</td><td><b>백골</b>징포(죽은 사람) · <b>황구</b>첨정(어린아이) · <b>인</b>징(이웃) · <b>족</b>징(친척)</td></tr></table>',
+ chips:['전정','군정','환곡','백골·황구·인징·족징'],memo:'군정 용어 4개 꼭 외우기!',
+ page:'p.2',next:'참다못한 백성들이 봉기한다'},
+{act:1,era:'1811 순조',title:'평안도에서 일어난 홍경래의 난',emo:'🔥',star:3,img:null,
+ narr:'평안도 <b>가산</b>에서 시작된다. 배경은 <b>평안도 사람 차별</b>과 <b>세도 정치</b>다. 봉기는 <b>관군에 진압</b>된다.',
+ bub:[['홍경래','평안도 사람이라고 차별하는 세상을 바꾸자!','l']],
+ chips:['1811','순조','평안도 · 가산','관군에 진압'],memo:'1811 홍경래 = 평안도',
+ page:'p.2',next:'50여 년 뒤, 남쪽 진주에서 더 큰 봉기가 터진다'},
+{act:1,era:'1862 철종',title:'진주에서 전국으로 · 임술 농민 봉기',emo:'🌾',star:3,img:['images/prev/bg_peasant.jpg','center'],
+ narr:'<b>진주</b>에서 시작해 전국으로 번진다. 경상 우병사 <b>백낙신</b>의 수탈과 삼정의 문란이 배경이다. 정부는 <b>삼정이정청</b>을 설치하고 안핵사로 박규수를 보낸다.',
+ bub:[['농민','백낙신의 수탈을 더는 참을 수 없다!','l'],['정부','삼정이정청을 설치하겠다.','r']],
+ chips:['1862','철종','진주','삼정이정청','안핵사 박규수'],memo:'1862 임술 = 진주 → 삼정이정청<br>숫자 거꾸로 외우지 말 것!',
+ page:'p.2',next:'이제 같은 시기의 경제 이야기로 넘어가 보자'},
+{act:2,era:'인조 · 광해군 · 영조',title:'세금 개편, 세 갈래',emo:'🌾',star:3,img:null,
+ narr:'세 가지 개편이 있었다. <b>영 = 땅</b>, <b>대 = 특산물</b>, <b>균 = 군대</b>.',
+ extra:'<table><tr><th>제도</th><th>바뀐 세금</th><th>언제</th><th>핵심</th></tr><tr><td>영정법</td><td>전세(토지세)</td><td>인조 1635</td><td>풍년·흉년 상관없이 1결당 쌀 4~6두 고정</td></tr><tr><td>대동법</td><td>공납(특산물)</td><td>광해군 1608 경기도</td><td>1결당 쌀 12두(또는 베·동전) · 선혜청 · 공인 등장</td></tr><tr><td>균역법</td><td>군역(군포)</td><td>영조 1750</td><td>군포 1년 2필→1필 · 결작(1결당 2두) · 선무군관포 · 어장세·염세·선박세</td></tr></table>',
+ chips:['영정법 1635','대동법 1608','균역법 1750'],memo:'셋이 헷갈림! 영=땅 / 대=특산물 / 균=군대',
+ page:'p.3',next:'세금이 바뀌자 농사와 장사도 달라진다'},
+{act:2,era:'조선 후기',title:'농사는 넓게, 장사는 크게',emo:'🪙',star:2,img:['images/prev/bg_merchant.jpg','center'],
+ narr:'<b>모내기법(이앙법)</b>이 전국으로 퍼지며 벼·보리 <b>이모작</b>이 가능해지고, 일손이 줄어 한 사람이 넓은 땅을 짓는 <b>광작</b>이 나타난다. 인삼·담배·면화·고추·채소 같은 상품 작물도 자란다. 대동법 이후에는 관청에 물건을 대 주는 <b>공인</b>이 등장하고, <b>상평통보</b>가 숙종 때 전국에 유통되자 동전이 모자라는 <b>전황</b>이 생긴다.',
+ extra:'<table><tr><th>사상</th><th>지역</th></tr><tr><td>송상</td><td>개성 · 인삼</td></tr><tr><td>경강상인</td><td>한강 · 운송</td></tr><tr><td>만상</td><td>의주 · 청과 무역</td></tr><tr><td>내상</td><td>동래 · 일본과 무역</td></tr></table>',
+ chips:['이앙법','광작','공인','객주·여각','상평통보','전황'],memo:'상인 이름 + 지역 짝!',
+ page:'p.3',next:'이런 변화를 두고 학자들이 새로운 주장을 내놓는다'},
+{act:2,era:'실학 · 중농학파',title:'토지 제도를 고치자',emo:'📚',star:3,img:['images/bg_peasant.jpg','30% center'],
+ narr:'땅을 고치자고 주장한 학자들이다.',
+ bub:[['유형원','신분에 따라 토지를 나눠 주자! (균전론)','l'],['이익','영업전은 사고팔지 못하게 하자. (한전론)','r'],['정약용','마을 단위로 함께 짓고 일한 만큼 나누자. (여전론)','l']],
+ extra:'<table><tr><th>학자</th><th>책</th></tr><tr><td>유형원</td><td>반계수록</td></tr><tr><td>이익</td><td>성호사설 · 나라를 좀먹는 6좀</td></tr><tr><td>정약용</td><td>목민심서 · 경세유표 · 흠흠신서 · 거중기</td></tr></table>',
+ chips:['균전론','한전론','여전론'],memo:'중농 = 땅(유·이·정)',
+ page:'p.4',next:'한편에서는 상공업을 키우자는 목소리도 커진다'},
+{act:2,era:'실학 · 중상학파(북학파)',title:'상공업을 키우자',emo:'🛒',star:3,img:['images/bg_merchant.jpg','0% center'],
+ narr:'상공업 진흥을 주장한 학자들이다.',
+ bub:[['홍대용','지구가 돈다! 중국 중심 세계관은 틀렸소. (지전설)','l'],['박제가','소비는 우물과 같소, 퍼 써야 물이 차오르오.','r']],
+ extra:'<table><tr><th>학자</th><th>책 · 주장</th></tr><tr><td>유수원</td><td>우서 · 사농공상은 직업의 차이일 뿐</td></tr><tr><td>홍대용</td><td>임하경륜·의산문답 · 지전설</td></tr><tr><td>박지원</td><td>열하일기·양반전 · 수레·선박 이용, 화폐 유통, 양반 비판</td></tr><tr><td>박제가</td><td>북학의 · 청 문물 수용</td></tr></table>',
+ chips:['유수원','홍대용','박지원','박제가'],memo:'중상 = 장사·수레(유·홍·박·박)<br>박제가 = 우물! / 홍대용 = 지구가 돈다!',
+ page:'p.4',next:'우리 것을 연구하는 흐름(국학)도 생겨난다'},
+{act:2,era:'국학',title:'우리 것을 연구하다',emo:'🗺️',img:['images/prev/bg_silhak.jpg','center'],
+ narr:'<b>유득공</b>은 『발해고』에서 신라·발해를 <b>남북국</b>으로 보았다. <b>안정복</b>은 『동사강목』, <b>이중환</b>은 살기 좋은 곳을 다룬 『택리지』, <b>김정호</b>는 <b>대동여지도(1861)</b>를 남겼다.',
+ chips:['발해고 · 남북국','동사강목','택리지','대동여지도 1861'],memo:'이익 = 6좀 · 한전론',
+ page:'p.4',next:'🎉 스토리보드 끝! 암기카드·메모리게임으로 복습해 보세요'}
+];
+
+const $=id=>document.getElementById(id);
+const N=SCENES.length, KEY='kh_story_v1';
+let S; try{S=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){S={};}
+let i=Math.min(Math.max(S.i|0,0),N-1); S.seen=S.seen||[];
+const save=()=>{S.i=i;try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+
+function buildFilm(){
+  $('film').innerHTML=SCENES.map((s,k)=>`<button data-k="${k}" class="${s.act===2?'act2':''}">${k+1}</button>`).join('');
+  $('film').querySelectorAll('button').forEach(b=>b.onclick=()=>show(+b.dataset.k,0));
+}
+function show(k,dir){
+  i=k; if(!S.seen.includes(k)) S.seen.push(k); save();
+  const s=SCENES[k], p=$('panel');
+  const bg=s.img?`style="background-image:url('${s.img[0]}');background-position:${s.img[1]}"`:'';
+  const stars=s.star?`<span class="star"> ${'★'.repeat(s.star)}</span>`:'';
+  p.innerHTML=
+   `<div class="art" ${bg}><span class="era">${s.era}</span><span class="no">${k+1}</span><span class="emo">${s.emo}</span>`+
+   `<h2 class="ttl">${s.title}${stars}</h2></div>`+
+   `<div class="body"><p class="narr">${s.narr}</p>`+
+   (s.bub?`<div class="bubbles">${s.bub.map(b=>`<div class="bub ${b[2]}"><small>${b[0]}</small>${b[1]}</div>`).join('')}</div><div class="hint">※ 상상 대사</div>`:'')+
+   (s.extra||'')+
+   `<div class="chips">${s.chips.map(c=>`<span class="chip">${c}</span>`).join('')}</div>`+
+   (s.memo?`<div class="memo"><small>노트 메모</small>${s.memo}</div>`:'')+
+   `<div class="foot"><span class="src">노트 ${s.page}</span><span class="next">${s.next}</span></div></div>`;
+  p.style.setProperty('--dx',(dir||1)*24+'px'); p.classList.remove('anim'); void p.offsetWidth; p.classList.add('anim');
+  $('act').textContent = s.act===1?'1막 · 정치 이야기':'2막 · 경제·사상 이야기';
+  $('count').textContent=`장면 ${k+1} / ${N}`;
+  $('prev').disabled=k===0; $('next').disabled=k===N-1;
+  $('film').querySelectorAll('button').forEach((b,j)=>{b.classList.toggle('on',j===k);b.classList.toggle('seen',S.seen.includes(j));});
+  const on=$('film').children[k]; if(on&&on.scrollIntoView) on.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+const go=d=>{const k=i+d; if(k<0||k>=N){stopPlay();return;} show(k,d);};
+$('prev').onclick=()=>{stopPlay();go(-1);};
+$('next').onclick=()=>{stopPlay();go(1);};
+$('reset').onclick=()=>{stopPlay();S.seen=[];show(0,-1);};
+
+/* 자동 재생 */
+let tm=null;
+function stopPlay(){ if(tm){clearInterval(tm);tm=null;} $('play').classList.remove('on'); $('play').textContent='▶ 자동 재생'; }
+$('play').onclick=()=>{
+  if(tm){stopPlay();return;}
+  if(i>=N-1) show(0,-1);
+  $('play').classList.add('on'); $('play').textContent='⏸ 멈춤';
+  tm=setInterval(()=>{ if(i>=N-1){stopPlay();return;} go(1); },9000);
+};
+
+/* 옆으로 밀기 */
+let sx=0,sy=0,act=false;
+const panel=$('panel');
+panel.addEventListener('pointerdown',e=>{act=true;sx=e.clientX;sy=e.clientY;});
+panel.addEventListener('pointerup',e=>{
+  if(!act)return;act=false;
+  const dx=e.clientX-sx,dy=e.clientY-sy;
+  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.4){stopPlay();go(dx<0?1:-1);}
+});
+panel.addEventListener('pointercancel',()=>{act=false;});
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'){stopPlay();go(1);} else if(e.key==='ArrowLeft'){stopPlay();go(-1);}
+});
+buildFilm(); show(i,1);
+</script>
+</body>
+</html>
